@@ -1,6 +1,7 @@
 # Adapted from https://github.com/Hanziwww/AlphaFold3-GUI/blob/main/afusion/api.py
 
 import sys
+import shutil
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from collections import defaultdict
