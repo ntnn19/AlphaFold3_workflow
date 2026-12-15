@@ -885,10 +885,17 @@ def set_templates(protein_entry: dict[str, str], templates: str | None, extra_al
                     *extra_align_flags.split(),
                 ]
                 protein_entry_ = prepare_af3_templates.main(args=explicit_args)
+
+                templates_out = protein_entry_["sequences"][0]["protein"]["templates"]
+                for t in templates_out:
+                    if "mmcifPath" in t:
+                        with open(t["mmcifPath"]) as fh:
+                            t["mmcif"] = fh.read()
+                        del t["mmcifPath"]   # mmcif and mmcifPath are mutually exclusive
             finally:
                 os.unlink(tmp_fasta_name)
-                import shutil; shutil.rmtree(tmp_dir, ignore_errors=True)
-            protein_entry["templates"] = protein_entry_["sequences"][0]["protein"]["templates"]
+                shutil.rmtree(tmp_dir, ignore_errors=True)
+            protein_entry["templates"] = templates_out
         else:
             protein_entry["templates"] = templates
     return protein_entry
