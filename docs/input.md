@@ -27,7 +27,8 @@ msa_option: auto                 # auto | none | upload
 n_seeds: 3                       # number of random seeds per job
 
 af3_flags:
-  af3_container: /path/to/alphafold3.sif   # Required: Singularity image for AF3
+  af3_data_pipeline_container: /path/to/alphafold3.sif   # Required: Singularity image for AF3
+  af3_inference_container: /path/to/alphafold3.sif   # Required: Singularity image for AF3
   models_dir: /path/to/model_params   # Required: AF3 parameters
   databases_dir: /path/to/public_databases   Required: AF3 databases
   extra_af3_flags: ""   # Optional: extra flags passed verbatim to run_alphafold.py```
