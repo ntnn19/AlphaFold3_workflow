@@ -72,7 +72,7 @@ af3_flags:
   extra_af3_flags: ""   # Optional: extra flags passed verbatim to run_alphafold.py
 ```
 
-`af3_container` is **required**. It is used as the `container:` directive for the `AF3_DATA_SPEEDY_PIPELINE` and `AF3_INFERENCE` rules.
+`af3_data_pipeline_container` and `af3_inference_container` are both **required**. It is used as the `container:` directive for the `AF3_DATA_SPEEDY_PIPELINE` and `AF3_INFERENCE` rules.
 
 ### 1.4 Seed Resolution Logic
 
