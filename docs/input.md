@@ -33,7 +33,8 @@ af3_flags:
   databases_dir: /path/to/public_databases   Required: AF3 databases
   extra_af3_flags: ""   # Optional: extra flags passed verbatim to run_alphafold.py
   
-af3_inference_version: v3.0.2 # default```
+af3_inference_version: v3.0.2 # default
+```
 
 ### 1.1 Sample Sheet Keys
 
